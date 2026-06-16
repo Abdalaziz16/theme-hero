@@ -1,10 +1,33 @@
 {
   "blocks": {
     "header": {
-      "cart": "Cart"
+      "cart": "Cart",
+      "open_menu": "Open menu",
+      "main_nav": "Main navigation"
+    },
+    "footer": {
+      "pages_links": "Pages"
     },
     "appBanner": {
-      "download_now": "download now"
+      "download_now": "Download now"
+    }
+  },
+  "hero": {
+    "customer": {
+      "breadcrumb": "Breadcrumb",
+      "sidebar": "Account navigation"
+    },
+    "cart": {
+      "breadcrumb": "Breadcrumb"
+    },
+    "page": {
+      "breadcrumb": "Breadcrumb"
+    },
+    "thank_you": {
+      "breadcrumb": "Breadcrumb"
+    },
+    "feature": {
+      "aria_label": "Hero section"
     }
   },
   "pages": {

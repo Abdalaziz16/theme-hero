@@ -1,0 +1,177 @@
+// Hero global overrides — re-skin Raed surfaces under .theme-hero
+
+.theme-hero {
+  // Neutralize Raed light/dark footer/header legacy classes
+  &.footer-is-light,
+  &.footer-is-dark,
+  &.topnav-is-dark {
+    .store-footer,
+    .store-header,
+    .top-navbar,
+    .main-nav-container {
+      background: transparent;
+    }
+  }
+
+  // Hide legacy Raed header/footer chrome (Hero components replace them)
+  .store-header:not(.hero-header),
+  .store-footer:not(.hero-footer) {
+    display: none;
+  }
+
+  // Breadcrumbs
+  .breadcrumbs,
+  salla-breadcrumb {
+    --primary: var(--hero-color-accent);
+    --text-color: var(--hero-color-text-muted);
+  }
+
+  // Page titles
+  #page-main-title,
+  .blog-category__title {
+    font-family: var(--hero-font-display);
+    font-size: var(--hero-text-h2);
+    color: var(--hero-color-text);
+  }
+
+  // White card surfaces → glass islands
+  .bg-white,
+  .cart-item,
+  .product-entry,
+  .post-entry,
+  .list-block,
+  .content--single-page,
+  .thankyou-block,
+  .sidebar,
+  .brand-item,
+  .way-item,
+  .no-content-placeholder {
+    background: var(--hero-glass-bg);
+    border: 1px solid var(--hero-glass-border);
+    border-radius: var(--hero-radius-island);
+    box-shadow: var(--hero-shadow-island);
+    backdrop-filter: blur(var(--hero-blur-sm)) saturate(var(--hero-saturation));
+    -webkit-backdrop-filter: blur(var(--hero-blur-sm)) saturate(var(--hero-saturation));
+    color: var(--hero-color-text);
+
+    @supports not (backdrop-filter: blur(1px)) {
+      background: var(--hero-color-surface);
+    }
+  }
+
+  .cart-item,
+  .product-entry,
+  .post-entry {
+    transition:
+      transform var(--hero-duration-normal) var(--hero-ease-out),
+      box-shadow var(--hero-duration-normal) var(--hero-ease-out);
+
+    &:hover {
+      box-shadow: var(--hero-shadow-float);
+    }
+  }
+
+  // Gray backgrounds → transparent/surface
+  .bg-gray-50,
+  .bg-gray-100,
+  .bg-border-color,
+  .bg-dark,
+  .bg-darker,
+  .profile-header.gradient-bg {
+    background: transparent;
+  }
+
+  .text-gray-500,
+  .text-gray-700,
+  .text-gray-800,
+  .text-text-grey {
+    color: var(--hero-color-text-muted);
+  }
+
+  // Primary color mapping
+  .text-primary,
+  .hover\:text-primary:hover {
+    color: var(--hero-color-accent);
+  }
+
+  .bg-primary {
+    background-color: var(--hero-color-accent);
+  }
+
+  // Containers
+  .container {
+    width: 100%;
+    max-width: var(--hero-container-max);
+    margin-inline: auto;
+    padding-inline: var(--hero-space-4);
+
+    @media (min-width: 768px) {
+      padding-inline: var(--hero-space-6);
+    }
+  }
+
+  // Home blocks
+  .s-block {
+    margin-block-end: var(--hero-section-gap);
+
+    &__title h2 {
+      font-family: var(--hero-font-display);
+      font-size: var(--hero-text-h2);
+      color: var(--hero-color-text);
+    }
+  }
+
+  // Product sticky bar
+  .sticky-product-bar {
+    background: var(--hero-glass-bg);
+    border-block-start: 1px solid var(--hero-glass-border);
+    backdrop-filter: blur(var(--hero-blur-lg)) saturate(var(--hero-saturation));
+    -webkit-backdrop-filter: blur(var(--hero-blur-lg)) saturate(var(--hero-saturation));
+  }
+
+  // Comments
+  .s-comments-product {
+    background: transparent;
+  }
+
+  // No content placeholder
+  .no-content-placeholder {
+    padding: var(--hero-space-10);
+    text-align: center;
+
+    .icon,
+    i {
+      color: var(--hero-color-text-muted);
+    }
+  }
+
+  // Loyalty banner
+  .loyalty__banner {
+    background: var(--hero-glass-bg);
+    border: 1px solid var(--hero-glass-border);
+    border-radius: var(--hero-radius-island);
+    backdrop-filter: blur(var(--hero-blur-md)) saturate(var(--hero-saturation));
+    -webkit-backdrop-filter: blur(var(--hero-blur-md)) saturate(var(--hero-saturation));
+  }
+
+  // Thank you hero strip
+  .hero-thankyou-strip {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--hero-color-accent) 30%, var(--hero-color-bg)),
+      var(--hero-color-bg)
+    );
+    border-radius: var(--hero-radius-island);
+    margin-block-end: var(--hero-space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-hero {
+    .cart-item:hover,
+    .product-entry:hover,
+    .post-entry:hover {
+      transform: none;
+    }
+  }
+}

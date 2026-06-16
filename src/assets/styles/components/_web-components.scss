@@ -1,0 +1,54 @@
+// Hero web component restyling — global scope
+
+salla-login-modal {
+  --primary: var(--hero-color-accent);
+  --text-color: var(--hero-color-text);
+  --background: var(--hero-color-surface);
+  --border-radius: var(--hero-radius-island);
+}
+
+salla-quick-buy,
+salla-quick-order {
+  --primary: var(--hero-color-accent);
+  --border-radius: var(--hero-radius-pill);
+}
+
+salla-search {
+  --primary: var(--hero-color-accent);
+}
+
+salla-add-product-toast {
+  --primary: var(--hero-color-accent);
+  --border-radius: var(--hero-radius-lg);
+}
+
+salla-offer-modal,
+salla-modal {
+  --primary: var(--hero-color-accent);
+  --border-radius: var(--hero-radius-island);
+  --background: var(--hero-color-surface);
+}
+
+salla-cart-summary,
+salla-user-menu,
+salla-localization-modal,
+salla-breadcrumb,
+salla-comments,
+salla-rating,
+salla-wishlist,
+salla-loyalty,
+salla-slider,
+salla-infinite-scroll {
+  --primary: var(--hero-color-accent);
+  --text-color: var(--hero-color-text);
+}
+
+salla-payments {
+  --text-color: var(--hero-color-text-muted);
+}
+
+salla-product-form,
+salla-quantity-input {
+  --primary: var(--hero-color-accent);
+  --border-radius: var(--hero-radius-md);
+}

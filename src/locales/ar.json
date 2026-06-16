@@ -1,10 +1,33 @@
 {
   "blocks": {
     "header": {
-      "cart": "السلة"
+      "cart": "السلة",
+      "open_menu": "فتح القائمة",
+      "main_nav": "التنقل الرئيسي"
+    },
+    "footer": {
+      "pages_links": "روابط الصفحات"
     },
     "appBanner": {
       "download_now": "حمله الان"
+    }
+  },
+  "hero": {
+    "customer": {
+      "breadcrumb": "مسار التنقل",
+      "sidebar": "قائمة الحساب"
+    },
+    "cart": {
+      "breadcrumb": "مسار التنقل"
+    },
+    "page": {
+      "breadcrumb": "مسار التنقل"
+    },
+    "thank_you": {
+      "breadcrumb": "مسار التنقل"
+    },
+    "feature": {
+      "aria_label": "قسم البطل"
     }
   },
   "pages": {

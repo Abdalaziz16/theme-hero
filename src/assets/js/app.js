@@ -3,6 +3,7 @@ import Swal from 'sweetalert2';
 import Anime from './partials/anime';
 import initTootTip from './partials/tooltip';
 import AppHelpers from "./app-helpers";
+import initHeroEvents from './hero-events';
 
 class App extends AppHelpers {
   constructor() {
@@ -31,6 +32,7 @@ class App extends AppHelpers {
     }, 100);
 
     initTootTip();
+    initHeroEvents();
     this.loadModalImgOnclick();
 
     salla.comment.event.onAdded(() => window.location.reload());
@@ -41,7 +43,7 @@ class App extends AppHelpers {
   }
 
   log(message) {
-    salla.log(`ThemeApp(Raed)::${message}`);
+    salla.log(`ThemeApp(Hero)::${message}`);
     return this;
   }
 

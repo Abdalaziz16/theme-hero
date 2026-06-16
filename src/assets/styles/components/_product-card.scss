@@ -1,0 +1,89 @@
+// Hero product card — glass island product tiles
+
+.theme-hero {
+  salla-products-list,
+  custom-salla-product-card {
+    --primary: var(--hero-color-accent);
+    --text-color: var(--hero-color-text);
+    --background: var(--hero-glass-bg);
+    --border-radius: var(--hero-radius-island);
+  }
+
+  .s-product-card {
+    background: var(--hero-glass-bg);
+    border: 1px solid var(--hero-glass-border);
+    border-radius: var(--hero-radius-island);
+    box-shadow: var(--hero-shadow-island);
+    backdrop-filter: blur(var(--hero-blur-sm)) saturate(var(--hero-saturation));
+    -webkit-backdrop-filter: blur(var(--hero-blur-sm)) saturate(var(--hero-saturation));
+    overflow: hidden;
+    transition:
+      transform var(--hero-duration-normal) var(--hero-ease-out),
+      box-shadow var(--hero-duration-normal) var(--hero-ease-out);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--hero-shadow-float);
+    }
+
+    &-content-title,
+    &-content-title a {
+      color: var(--hero-color-text);
+      font-family: var(--hero-font-body);
+    }
+
+    &-content-subtitle,
+    &-content-price,
+    &-content-price h4 {
+      color: var(--hero-color-text-muted);
+    }
+
+    &-promotion-title {
+      background: var(--hero-color-accent);
+      color: var(--hero-color-bg);
+      border-radius: var(--hero-radius-sm);
+    }
+
+    &-content-pie-svg-bar,
+    .circle_bar {
+      stroke: var(--hero-color-accent);
+    }
+  }
+
+  .product-entry {
+    &__title a {
+      color: var(--hero-color-text);
+
+      &:hover {
+        color: var(--hero-color-accent);
+      }
+    }
+
+    &__image {
+      border-radius: var(--hero-radius-md) var(--hero-radius-md) 0 0;
+      overflow: hidden;
+    }
+  }
+
+  // PLP filters sidebar
+  salla-filters {
+    --primary: var(--hero-color-accent);
+    --background: var(--hero-glass-bg);
+    --border-radius: var(--hero-radius-island);
+    --text-color: var(--hero-color-text);
+  }
+
+  .filters-trigger {
+    background: var(--hero-glass-bg);
+    border: 1px solid var(--hero-glass-border);
+    border-radius: var(--hero-radius-md);
+    padding: var(--hero-space-2) var(--hero-space-4);
+    color: var(--hero-color-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-hero .s-product-card:hover {
+    transform: none;
+  }
+}

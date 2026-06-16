@@ -1,0 +1,38 @@
+// Hero customer area
+
+.theme-hero {
+  .profile-header {
+    padding-block: var(--hero-space-4);
+  }
+
+  .sidebar {
+    padding: var(--hero-space-6);
+
+    salla-user-menu {
+      --primary: var(--hero-color-accent);
+      --text-color: var(--hero-color-text);
+    }
+  }
+
+  .avatar-wrap {
+    background: var(--hero-glass-bg);
+    border: 2px solid var(--hero-glass-border);
+  }
+
+  .main-content {
+    .form--user-profile {
+      background: var(--hero-glass-bg);
+      border: 1px solid var(--hero-glass-border);
+      border-radius: var(--hero-radius-island);
+      box-shadow: var(--hero-shadow-island);
+      backdrop-filter: blur(var(--hero-blur-md)) saturate(var(--hero-saturation));
+      -webkit-backdrop-filter: blur(var(--hero-blur-md)) saturate(var(--hero-saturation));
+      padding: var(--hero-space-8);
+    }
+  }
+
+  salla-user-settings,
+  salla-verify {
+    --primary: var(--hero-color-accent);
+  }
+}

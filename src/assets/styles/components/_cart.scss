@@ -1,0 +1,38 @@
+// Hero cart page
+
+.theme-hero {
+  .cart-item {
+    padding: var(--hero-space-6);
+    margin-block-end: var(--hero-space-4);
+
+    img {
+      border-radius: var(--hero-radius-md);
+      border: 1px solid var(--hero-glass-border);
+    }
+
+    a {
+      color: var(--hero-color-text);
+
+      &:hover {
+        color: var(--hero-color-accent);
+      }
+    }
+  }
+
+  .cart-summary,
+  .cart-options {
+    background: var(--hero-glass-bg);
+    border: 1px solid var(--hero-glass-border);
+    border-radius: var(--hero-radius-island);
+    box-shadow: var(--hero-shadow-island);
+    backdrop-filter: blur(var(--hero-blur-md)) saturate(var(--hero-saturation));
+    -webkit-backdrop-filter: blur(var(--hero-blur-md)) saturate(var(--hero-saturation));
+    padding: var(--hero-space-6);
+  }
+
+  salla-cart-summary,
+  salla-conditional-offer {
+    --primary: var(--hero-color-accent);
+    --text-color: var(--hero-color-text);
+  }
+}

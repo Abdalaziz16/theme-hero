@@ -11,6 +11,13 @@
 @import 'components/footer';
 @import 'components/shell';
 @import 'components/hero-feature';
+@import 'components/overrides';
+@import 'components/forms';
+@import 'components/product-card';
+@import 'components/cart';
+@import 'components/customer';
+@import 'components/pages';
+@import 'components/web-components';
 
-// Legacy Raed styles (transitional — replaced per-phase in Hero re-skin)
+// Legacy Raed styles (transitional — Hero overrides take precedence via .theme-hero)
 @import 'app';

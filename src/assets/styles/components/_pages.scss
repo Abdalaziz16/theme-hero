@@ -1,0 +1,115 @@
+// Hero customer layout styles
+
+.hero-customer {
+  padding-block-end: var(--hero-section-gap);
+
+  &__breadcrumbs {
+    padding-block: var(--hero-space-4);
+  }
+
+  &__layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hero-space-6);
+
+    @media (min-width: 1024px) {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+  }
+
+  &__sidebar {
+    width: 100%;
+    padding: var(--hero-space-6);
+
+    @media (min-width: 1024px) {
+      width: 18rem;
+      flex-shrink: 0;
+      position: sticky;
+      top: calc(var(--hero-space-16) + var(--hero-space-4));
+    }
+  }
+
+  &__avatar {
+    text-align: center;
+    margin-block-end: var(--hero-space-6);
+  }
+
+  &__avatar-wrap {
+    width: var(--hero-space-16);
+    height: var(--hero-space-16);
+    margin-inline: auto;
+    border-radius: var(--hero-radius-pill);
+    overflow: hidden;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    margin-block-end: var(--hero-space-6);
+    text-align: center;
+
+    @media (min-width: 640px) {
+      text-align: start;
+    }
+  }
+
+  &__panel {
+    padding: var(--hero-space-8);
+  }
+}
+
+// Thank you page
+.hero-thankyou {
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hero-space-12);
+    height: var(--hero-space-12);
+    margin-block-end: var(--hero-space-4);
+    border-radius: var(--hero-radius-pill);
+    background: var(--hero-glass-bg);
+    border: 1px solid var(--hero-glass-border);
+    color: var(--hero-color-accent);
+    font-size: var(--hero-text-h3);
+  }
+
+  &__cards {
+    margin-block-start: var(--hero-space-6);
+  }
+}
+
+.hero-page {
+  padding: var(--hero-space-8);
+
+  &__content {
+    color: var(--hero-color-text-muted);
+
+    a {
+      color: var(--hero-color-accent);
+    }
+
+    h2, h3, h4 {
+      color: var(--hero-color-text);
+      font-family: var(--hero-font-display);
+    }
+  }
+}
+
+.hero-home {
+  .s-block:first-child {
+    margin-block-start: 0;
+  }
+}
+
+.hero-cart {
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hero-space-4);
+  }
+}

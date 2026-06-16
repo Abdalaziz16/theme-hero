@@ -18,7 +18,7 @@
 
 <section class="hero-feature hero-feature--{{ layout }}"
          style="{{ accent_style }} --hero-feature-overlay: {{ overlay / 100 }};"
-         aria-label="{{ component.headline|default('Hero') }}">
+         aria-label="{{ trans('hero.feature.aria_label') }}">
 
   {% if layout == 'full-bleed' %}
     <div class="hero-feature__bleed">

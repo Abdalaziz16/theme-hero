@@ -1,0 +1,46 @@
+// Hero form elements — glass inputs
+
+.theme-hero {
+  .form-input,
+  select.form-input,
+  textarea.form-input,
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  input[type='number'],
+  input[type='password'],
+  textarea {
+    background: var(--hero-glass-bg);
+    border: 1px solid var(--hero-glass-border);
+    border-radius: var(--hero-radius-md);
+    color: var(--hero-color-text);
+    padding: var(--hero-space-3) var(--hero-space-4);
+    font-family: var(--hero-font-body);
+    font-size: var(--hero-text-body);
+    transition:
+      border-color var(--hero-duration-fast) var(--hero-ease-out),
+      box-shadow var(--hero-duration-fast) var(--hero-ease-out);
+
+    &::placeholder {
+      color: var(--hero-color-text-muted);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--hero-color-accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--hero-color-accent) 25%, transparent);
+    }
+  }
+
+  label,
+  .profile-field-item label {
+    color: var(--hero-color-text-muted);
+    font-size: var(--hero-text-caption);
+    font-weight: 600;
+  }
+
+  salla-button {
+    --primary: var(--hero-color-accent);
+    --border-radius: var(--hero-radius-pill);
+  }
+}
