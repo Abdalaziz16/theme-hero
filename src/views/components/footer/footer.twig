@@ -1,0 +1,85 @@
+<footer class="hero-footer" role="contentinfo">
+  <div class="hero-footer__island hero-island hero-island--subtle">
+    <div class="hero-footer__inner hero-container">
+      <div class="hero-footer__grid">
+        {# Brand column #}
+        <div class="hero-footer__brand-col">
+          <a href="{{ link('/') }}" class="hero-footer__brand">
+            <span class="hero-h3">{{ store.name }}</span>
+          </a>
+
+          {% if store.description %}
+            <div class="hero-footer__description hero-caption">
+              {{ store.description|raw }}
+            </div>
+          {% endif %}
+
+          <salla-social class="hero-footer__social hidden lg:block"></salla-social>
+
+          <div class="hero-footer__badges">
+            <salla-trust-badges></salla-trust-badges>
+
+            {% if store.settings.tax.number %}
+              <div class="hero-footer__tax">
+                {% if store.settings.tax.certificate %}
+                  <a class="load-img-onclick hero-footer__tax-link"
+                     data-modal-id="modal-value-tax"
+                     href="#/"
+                     aria-label="{{ trans('common.elements.tax_number') }}">
+                    <img width="40" height="50"
+                         src="{{ 'images/tax.png' | cdn(70,70) }}"
+                         loading="lazy"
+                         class="hero-footer__tax-img"
+                         alt="{{ trans('common.elements.tax_number') }}">
+                  </a>
+                {% endif %}
+                <div>
+                  <p class="hero-label">{{ trans('common.elements.tax_number') }}</p>
+                  <span class="hero-caption">{{ store.settings.tax.number }}</span>
+                </div>
+              </div>
+
+              {% if store.settings.tax.certificate %}
+                <salla-modal sub-title-first
+                             sub-title="{{ trans('common.elements.tax_number') }}"
+                             modal-title="{{ store.settings.tax.number }}"
+                             id="modal-value-tax">
+                  <div class="hero-footer__tax-modal">
+                    <img class="hero-footer__tax-cert"
+                         loading="lazy"
+                         data-src="{{ store.settings.tax.certificate }}"
+                         alt="{{ store.settings.tax.number }}"/>
+                  </div>
+                </salla-modal>
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+
+        {# Pages links #}
+        <div class="hero-footer__links-col">
+          <h3 class="hero-label">{{ trans('blocks.footer.pages_links') }}</h3>
+          <salla-menu source="footer" with-cookie-preferences></salla-menu>
+        </div>
+
+        {# Contact #}
+        <div class="hero-footer__contact-col">
+          <salla-contacts></salla-contacts>
+          <div class="lg:hidden hero-footer__social-mobile">
+            <salla-social></salla-social>
+          </div>
+        </div>
+
+        {# App icons #}
+        <div class="hero-footer__apps-col">
+          <salla-apps-icons></salla-apps-icons>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-footer__bar hero-container">
+      <span class="hero-footer__copyright hero-caption">{% hook copyright %}</span>
+      <salla-payments></salla-payments>
+    </div>
+  </div>
+</footer>

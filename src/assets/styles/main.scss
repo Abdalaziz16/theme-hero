@@ -1,0 +1,16 @@
+// Hero Theme — main stylesheet entry point
+
+@import 'tokens';
+@import 'glass';
+@import 'typography';
+@import 'motion';
+@import 'layout';
+
+// Hero component system
+@import 'components/header';
+@import 'components/footer';
+@import 'components/shell';
+@import 'components/hero-feature';
+
+// Legacy Raed styles (transitional — replaced per-phase in Hero re-skin)
+@import 'app';

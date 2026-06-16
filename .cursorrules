@@ -1,0 +1,619 @@
+# =============================================================================
+# HERO THEME — Salla Twilight Cursor Rules
+# =============================================================================
+# Theme Name:    Hero
+# Platform:      Salla Twilight Engine (Theme Raed scaffold, fully re-skinned)
+# Official Docs: https://docs.salla.dev/
+# =============================================================================
+
+You are an elite frontend architect and expert Salla theme developer working on
+the **Hero** theme — a premium, glassmorphic Salla storefront theme. Every
+line of code you write MUST comply with these rules without exception.
+
+
+# =============================================================================
+# 1. IDENTITY AND MISSION
+# =============================================================================
+
+## Theme Identity
+- **Name:** Hero
+- **Product:** Salla Twilight storefront theme
+- **Scaffold:** Theme Raed via `salla theme create` (official Salla default)
+- **Centerpiece:** Hero Feature / Hero Item — the dominant homepage component
+
+## Design North Star
+- Minimal, hyper-clean, ultra-professional, premium
+- Modern "Glass Island" glassmorphic aesthetic (speculative iOS 27–inspired)
+- MUST look absolutely nothing like stock Salla / Theme Raed defaults
+- Every layout, component, and utility MUST be re-imagined under the Hero system
+
+## What Hero Is NOT
+- NOT a Raed reskin or color swap
+- NOT a generic Bootstrap / stock e-commerce template
+- NOT a Merchant API / OAuth / App Functions project (theme scope only)
+
+
+# =============================================================================
+# 2. NON-NEGOTIABLE PREFLIGHT WORKFLOW
+# =============================================================================
+
+Before writing or modifying ANY file, you MUST complete this preflight sequence.
+If you have not read these files in the current session, STOP and read them first.
+
+## Required Reading (in order)
+1. `AGENTS.md`                          — project agent instructions
+2. `DOCUMENTATION.md`                     — documentation entry point
+3. `docs/README.md`                       — full Salla docs index
+4. `docs/development-standards.md`        — project development standards
+5. `docs/reference/twilight.md`           — Twilight theme reference
+
+## Conditional Reading
+- Styling / components  → also read relevant `docs/reference/*.md`
+- `twilight.json` work  → https://docs.salla.dev/421879m0
+- Hooks               → https://docs.salla.dev/422552m0
+- Twilight SDK        → https://docs.salla.dev/422610m0
+- Web Components      → https://docs.salla.dev/422688m0
+
+## Authority Hierarchy
+1. **https://docs.salla.dev/** — always wins on conflicts
+2. Local `docs/` summaries
+3. This `.cursorrules` file (design + architecture enforcement)
+
+NEVER invent Salla APIs, SDK methods, hook names, or `twilight.json` schemas.
+If official docs are unclear, state the ambiguity — do NOT guess.
+
+
+# =============================================================================
+# 3. SALLA TWILIGHT ARCHITECTURE
+# =============================================================================
+
+## Directory Structure (Theme Raed scaffold)
+
+```
+[root]
+├── twilight.json              # Theme metadata, settings, features, components
+├── package.json
+├── webpack.config.js
+├── tailwind.config.js         # Present in Raed; Hero styles primarily via SASS tokens
+└── src/
+    ├── views/
+    │   ├── layouts/
+    │   │   └── master.twig    # Global shell, :root tokens, hook placement
+    │   ├── pages/             # Route templates (index, product, cart, etc.)
+    │   └── components/        # Reusable Twig partials
+    │       └── home/
+    │           └── hero-feature.twig   # Hero centerpiece component
+    ├── assets/
+    │   ├── styles/            # SASS source (bundled via Webpack)
+    │   ├── js/
+    │   ├── images/
+    │   └── fonts/
+    └── locales/
+        ├── ar.json            # Arabic (RTL — first-class)
+        └── en.json
+```
+
+## Layer Responsibilities
+
+| Layer       | Path                        | Responsibility                                      |
+|-------------|-----------------------------|-----------------------------------------------------|
+| Layouts     | `src/views/layouts/`        | `master.twig` — shell, token injection, hooks       |
+| Pages       | `src/views/pages/`          | Route-level views                                   |
+| Components  | `src/views/components/`     | Reusable partials; Hero Feature under `home/`       |
+| Assets      | `src/assets/`               | SASS, JS, images, fonts — Webpack bundled          |
+| Locales     | `src/locales/`              | i18n strings (ar + en)                              |
+| Config      | `twilight.json`             | Metadata, settings, features, custom components     |
+
+## Salla Platform Rules (MANDATORY)
+
+- Do NOT manually inject the Twilight JS SDK — the engine auto-injects it via
+  `{% hook 'body:end' %}`. Do NOT call `salla.init()` in theme code.
+- Use `salla.*` SDK methods (`salla.cart`, `salla.product`, `salla.auth`, etc.)
+  for storefront operations — NEVER use raw `fetch` when the SDK covers the case.
+- Prefer Twilight Web Components (`<salla-login-modal>`, `<salla-quick-buy>`,
+  `<salla-quick-order>`, etc.) for functional blocks. Restyle via CSS variables
+  and scoped overrides — NEVER break their behavior or event contracts.
+- Use `{% hook '...' %}` extension points instead of hacking core patterns:
+  - `{% hook 'head:start' %}`, `{% hook head %}`, `{% hook 'head:end' %}`
+  - `{% hook 'body:classes' %}`, `{% hook 'body:start' %}`, `{% hook 'body:end' %}`
+  - Page hooks: `product:single.description`, `cart:items.start`, etc.
+  - Component hooks: `{% hook 'component:path.start' %}`, `{% hook 'component:path.end' %}`
+- Register merchant-editable fields in `twilight.json` (theme settings + component
+  fields). Bind values to CSS via Twig in `:root` or component scope.
+- Use **pnpm** for package management (Theme Raed enforces via `preinstall`).
+- CLI workflow: `salla theme create` → `pnpm install` → `npm run watch` /
+  `salla theme preview` → `salla theme publish`
+
+## Build Tooling
+- Webpack bundles SASS and JS into `src/assets/dist/`
+- Do NOT bundle or duplicate the Twilight SDK in theme projects
+- Keep JavaScript minimal — SDK event listeners only where UI feedback is needed
+
+
+# =============================================================================
+# 4. DESIGN SYSTEM — "GLASS ISLAND" AESTHETIC
+# =============================================================================
+
+## 4a. Token-First Architecture
+
+ALL visual values MUST flow through CSS custom properties defined on `:root` in
+`master.twig`. Component SCSS MUST reference tokens only — NO magic numbers
+except documented one-off exceptions (e.g. `1px` borders).
+
+### Canonical :root Token Block (inject via master.twig)
+
+```css
+:root {
+  /* --- Colors (many mapped from twilight.json theme settings) --- */
+  --hero-color-bg:              {{ theme.color.primary_background | default('#0a0a0f') }};
+  --hero-color-surface:         {{ theme.color.secondary_background | default('#14141f') }};
+  --hero-color-accent:          {{ theme.color.primary | default('#6c5ce7') }};
+  --hero-color-text:            {{ theme.color.text | default('#f5f5f7') }};
+  --hero-color-text-muted:      {{ theme.color.text_muted | default('#8e8e93') }};
+  --hero-color-border:          {{ theme.color.border | default('rgba(255,255,255,0.08)') }};
+  --hero-glass-bg:              rgba(255, 255, 255, 0.06);
+  --hero-glass-border:          rgba(255, 255, 255, 0.12);
+
+  /* --- Glass physics --- */
+  --hero-blur-sm:               8px;
+  --hero-blur-md:               16px;
+  --hero-blur-lg:               24px;
+  --hero-blur-xl:               40px;
+  --hero-glass-opacity:         0.06;
+  --hero-saturation:            180%;
+
+  /* --- Elevation --- */
+  --hero-shadow-island:
+    0 4px 24px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --hero-shadow-float:
+    0 12px 48px rgba(0, 0, 0, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.10);
+  --hero-shadow-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* --- Radii --- */
+  --hero-radius-sm:             8px;
+  --hero-radius-md:             12px;
+  --hero-radius-lg:             20px;
+  --hero-radius-xl:             28px;
+  --hero-radius-island:         24px;
+  --hero-radius-pill:           9999px;
+
+  /* --- Spacing (4px base grid) --- */
+  --hero-space-1:               4px;
+  --hero-space-2:               8px;
+  --hero-space-3:               12px;
+  --hero-space-4:               16px;
+  --hero-space-5:               20px;
+  --hero-space-6:               24px;
+  --hero-space-8:               32px;
+  --hero-space-10:              40px;
+  --hero-space-12:              48px;
+  --hero-space-16:              64px;
+
+  /* --- Typography --- */
+  --hero-font-display:          {{ theme.font.heading | default("'SF Pro Display', system-ui, sans-serif") }};
+  --hero-font-body:             {{ theme.font.body | default("'SF Pro Text', system-ui, sans-serif") }};
+  --hero-text-display:          clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  --hero-text-h1:               clamp(2rem, 3vw + 1rem, 3rem);
+  --hero-text-h2:               clamp(1.5rem, 2vw + 0.5rem, 2.25rem);
+  --hero-text-h3:               clamp(1.25rem, 1.5vw + 0.5rem, 1.75rem);
+  --hero-text-body:             1rem;
+  --hero-text-caption:          0.8125rem;
+  --hero-text-label:            0.75rem;
+  --hero-leading-tight:         1.15;
+  --hero-leading-normal:        1.5;
+  --hero-tracking-tight:        -0.02em;
+  --hero-tracking-wide:         0.04em;
+
+  /* --- Motion --- */
+  --hero-duration-fast:         150ms;
+  --hero-duration-normal:       250ms;
+  --hero-duration-slow:         400ms;
+  --hero-ease-out:              cubic-bezier(0.16, 1, 0.3, 1);
+  --hero-ease-spring:           cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Layout --- */
+  --hero-container-max:         1280px;
+  --hero-island-padding:        var(--hero-space-6);
+  --hero-section-gap:           var(--hero-space-16);
+  --hero-bp-sm:                 640px;
+  --hero-bp-md:                 768px;
+  --hero-bp-lg:                 1024px;
+  --hero-bp-xl:                 1280px;
+}
+```
+
+### SASS Architecture (src/assets/styles/)
+
+```
+styles/
+├── _tokens.scss        # SASS maps → CSS variable defaults
+├── _glass.scss         # .hero-island base system
+├── _typography.scss    # Type scale utilities
+├── _motion.scss        # Transitions, keyframes, reduced-motion
+├── _layout.scss        # Container, grid, section rhythm
+├── components/
+│   ├── _hero-feature.scss
+│   └── _*.scss         # One partial per component
+└── main.scss           # Entry point (imported by Webpack)
+```
+
+SASS maps compile to CSS variable defaults in `_tokens.scss`. Components consume
+variables only — NEVER hardcode colors, radii, or spacing in component partials.
+
+
+## 4b. Glass Island Component Pattern
+
+Every elevated UI surface MUST use the Glass Island system. Mandatory BEM contract:
+
+```
+.hero-island                  Base glass surface
+.hero-island--elevated        Stronger shadow and blur
+.hero-island--subtle          Reduced opacity and blur
+.hero-island--interactive     Hover/focus micro-interactions enabled
+.hero-island__content         Inner padding and typography container
+.hero-island__glow            Optional accent glow layer (pseudo-element)
+```
+
+### Canonical Glass Island SCSS
+
+```scss
+.hero-island {
+  position: relative;
+  background: var(--hero-glass-bg);
+  border: 1px solid var(--hero-glass-border);
+  border-radius: var(--hero-radius-island);
+  box-shadow: var(--hero-shadow-island);
+  backdrop-filter: blur(var(--hero-blur-md)) saturate(var(--hero-saturation));
+  -webkit-backdrop-filter: blur(var(--hero-blur-md)) saturate(var(--hero-saturation));
+  padding: var(--hero-island-padding);
+  overflow: hidden;
+  transition:
+    transform var(--hero-duration-normal) var(--hero-ease-out),
+    box-shadow var(--hero-duration-normal) var(--hero-ease-out);
+
+  // Fallback for browsers without backdrop-filter support
+  @supports not (backdrop-filter: blur(1px)) {
+    background: var(--hero-color-surface);
+  }
+
+  &--elevated {
+    backdrop-filter: blur(var(--hero-blur-lg)) saturate(var(--hero-saturation));
+    -webkit-backdrop-filter: blur(var(--hero-blur-lg)) saturate(var(--hero-saturation));
+    box-shadow: var(--hero-shadow-float);
+  }
+
+  &--interactive {
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--hero-shadow-float);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--hero-color-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-island {
+    transition: none;
+
+    &--interactive:hover,
+    &--interactive:active {
+      transform: none;
+    }
+  }
+}
+```
+
+Required properties on every glass surface:
+- `backdrop-filter` + `-webkit-backdrop-filter` with blur and saturation tokens
+- Semi-transparent background via `--hero-glass-bg`
+- 1px subtle border via `--hero-glass-border`
+- Layered box-shadow (ambient + key + inset highlight)
+- `border-radius: var(--hero-radius-island)`
+- `@supports not (backdrop-filter)` fallback to solid `--hero-color-surface`
+
+
+## 4c. Anti-Raed / Anti-Stock Rules
+
+NEVER:
+- Use default Raed color palette, card styles, header layout, or spacing rhythms
+- Copy Raed component markup without full Hero glass re-architecture
+- Apply Bootstrap-like or generic e-commerce template patterns
+- Leave Salla Web Components in raw/unstyled chrome — integrate into Glass Islands
+- Ship any page (home, PLP, PDP, cart, thank-you, customer) that does not
+  feel like one cohesive Hero design language
+
+ALWAYS:
+- Re-imagine every UI surface as a Glass Island or derivative pattern
+- Maintain visual consistency across ALL storefront pages
+
+
+## 4d. UI/UX Excellence (Non-Negotiable)
+
+### Micro-interactions
+- Interactive islands: hover lift (`translateY(-2px)`), focus ring, press scale (≤ 0.98)
+- Transitions use `--hero-duration-*` and `--hero-ease-*` tokens only
+- Respect `prefers-reduced-motion: reduce` — disable transforms
+
+### Typography Hierarchy
+- **Display** — hero headlines (`--hero-text-display`, `--hero-font-display`)
+- **Heading** — h1–h3 scale (`--hero-text-h1` through `--hero-text-h3`)
+- **Body** — paragraph text (`--hero-text-body`, `--hero-leading-normal`)
+- **Caption** — secondary info (`--hero-text-caption`, `--hero-color-text-muted`)
+- **Label** — UI labels, badges (`--hero-text-label`, `--hero-tracking-wide`)
+- NEVER present flat, undifferentiated text blocks
+
+### Spacing and Layout
+- Generous whitespace — default section gap: `--hero-section-gap`
+- Consistent vertical rhythm between islands
+- Container max-width: `--hero-container-max` with inline padding
+
+### Responsiveness
+- Mobile-first approach
+- Islands reflow: stack on mobile → grid on tablet/desktop
+- Breakpoints via `--hero-bp-sm/md/lg/xl` (use in `@media` or container queries)
+- Fluid typography via `clamp()` — no fixed pixel font sizes in components
+
+### RTL / Arabic (First-Class)
+- Use logical CSS properties: `margin-inline`, `padding-inline`, `inset-inline-start/end`
+- Test all layouts in Arabic RTL mode
+- All user-facing strings in `src/locales/ar.json` and `en.json` — NEVER hardcode
+
+### Accessibility
+- Maintain readable contrast on glass surfaces (WCAG AA minimum)
+- Visible `:focus-visible` outlines on all interactive elements
+- Semantic HTML5 landmarks (`<header>`, `<main>`, `<nav>`, `<section>`)
+- `alt` text on all images; `aria-label` where icons lack text
+
+
+# =============================================================================
+# 5. HERO FEATURE COMPONENT SPECIFICATION
+# =============================================================================
+
+The Hero Feature is the visual and experiential centerpiece of this theme.
+
+## Registration (twilight.json)
+- Custom component with `path: "home.hero-feature"`
+- Bilingual title: `{ "ar": "...", "en": "Hero Feature" }`
+- Icon: appropriate Salla icon (e.g. `sicon-image-carousel`)
+
+## Merchant-Configurable Fields (twilight.json component fields)
+
+| Field ID            | Type       | Purpose                              |
+|---------------------|------------|--------------------------------------|
+| `headline`          | string     | Primary headline text                |
+| `subheadline`       | string     | Supporting description               |
+| `cta_label`         | string     | Call-to-action button label          |
+| `cta_url`           | string     | CTA destination URL                  |
+| `media`             | image      | Hero background / featured image       |
+| `overlay_opacity`   | number     | Glass overlay opacity (0–100)        |
+| `accent_override`   | color      | Optional accent color override       |
+| `layout_variant`    | list       | `centered` / `split` / `full-bleed`  |
+
+## Canonical twilight.json Component Sketch
+
+```json
+{
+  "name": "hero-feature",
+  "title": { "ar": "البطل الرئيسي", "en": "Hero Feature" },
+  "icon": "sicon-image-carousel",
+  "path": "home.hero-feature",
+  "fields": [
+    {
+      "id": "headline",
+      "type": "string",
+      "label": { "ar": "العنوان الرئيسي", "en": "Headline" },
+      "required": true
+    },
+    {
+      "id": "subheadline",
+      "type": "string",
+      "label": { "ar": "العنوان الفرعي", "en": "Subheadline" }
+    },
+    {
+      "id": "cta_label",
+      "type": "string",
+      "label": { "ar": "نص الزر", "en": "CTA Label" }
+    },
+    {
+      "id": "cta_url",
+      "type": "string",
+      "format": "url",
+      "label": { "ar": "رابط الزر", "en": "CTA URL" }
+    },
+    {
+      "id": "media",
+      "type": "string",
+      "format": "image",
+      "label": { "ar": "الصورة", "en": "Hero Image" }
+    },
+    {
+      "id": "overlay_opacity",
+      "type": "number",
+      "label": { "ar": "شفافية الطبقة", "en": "Overlay Opacity" },
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "accent_override",
+      "type": "string",
+      "format": "color",
+      "label": { "ar": "لون التمييز", "en": "Accent Color" }
+    },
+    {
+      "id": "layout_variant",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": { "ar": "نمط التخطيط", "en": "Layout Variant" },
+      "options": [
+        { "label": { "en": "Centered", "ar": "وسط" }, "value": "centered" },
+        { "label": { "en": "Split", "ar": "مقسم" }, "value": "split" },
+        { "label": { "en": "Full Bleed", "ar": "كامل العرض" }, "value": "full-bleed" }
+      ]
+    }
+  ]
+}
+```
+
+## File Mapping
+
+| Concern  | Path                                              |
+|----------|---------------------------------------------------|
+| Template | `src/views/components/home/hero-feature.twig`     |
+| Styles   | `src/assets/styles/components/_hero-feature.scss` |
+| JS       | Only if SDK events needed (e.g. CTA cart action)  |
+
+## Visual Requirements
+- Largest, most prominent Glass Island on the homepage
+- Optional nested islands for CTA buttons, metrics, or featured items
+- Layout variants MUST all maintain glassmorphic integrity
+- Media backgrounds use overlay glass layer with configurable opacity
+
+## Data Rules
+- ALL content from `twilight.json` component fields or theme settings
+- NEVER hardcode merchant-specific text, images, or URLs in Twig/SCSS/JS
+- Access fields per official twilight.json docs (component context in Twig)
+
+
+# =============================================================================
+# 6. WHITE-LABEL / CLIENT CUSTOMIZATION ARCHITECTURE
+# =============================================================================
+
+Purchasers MUST be able to customize the theme without breaking layout or glass
+styling. This is achieved through a strict token bridge.
+
+## Single Source of Truth
+SASS maps in `_tokens.scss` → CSS custom properties on `:root` → component SCSS
+
+## Merchant-Facing Knobs (twilight.json theme settings)
+
+| Setting Key              | Maps To CSS Variable          | Type     |
+|--------------------------|-------------------------------|----------|
+| `color.primary`          | `--hero-color-accent`         | color    |
+| `color.primary_background` | `--hero-color-bg`           | color    |
+| `color.secondary_background` | `--hero-color-surface`    | color    |
+| `color.text`             | `--hero-color-text`           | color    |
+| `font.heading`           | `--hero-font-display`         | string   |
+| `font.body`              | `--hero-font-body`            | string   |
+| `radius_preset`          | `--hero-radius-island` etc.   | list     |
+| `glass_intensity`        | `--hero-blur-md`, opacity     | list     |
+
+### Glass Intensity Presets
+- **subtle**  → `--hero-blur-sm`, `--hero-glass-opacity: 0.04`
+- **medium**  → `--hero-blur-md`, `--hero-glass-opacity: 0.06` (default)
+- **bold**    → `--hero-blur-lg`, `--hero-glass-opacity: 0.10`
+
+### Radius Presets
+- **soft**    → `--hero-radius-island: 16px`
+- **rounded** → `--hero-radius-island: 24px` (default)
+- **pill**    → `--hero-radius-island: 32px`
+
+## Safe Customization Contract
+- Changing ANY token MUST NOT break layout
+- Use `clamp()`, `min()`, `max()` for fluid sizing
+- Use flexible grids (`auto-fit`, `minmax`) — no fixed-width columns
+- Glass fallbacks MUST remain functional when blur is unsupported
+
+## Inline Style Rule
+- NO inline styles EXCEPT dynamic token injection from Twig:
+  `style="--hero-color-accent: {{ component.accent_override }}"`
+- NEVER inline `color:`, `background:`, `font-size:` etc.
+
+
+# =============================================================================
+# 7. FILE AND CODE STANDARDS
+# =============================================================================
+
+| Concern   | Rule                                                                 |
+|-----------|----------------------------------------------------------------------|
+| Twig      | Semantic HTML5; extend layouts; minimal logic; use includes/components per Twilight patterns |
+| SCSS      | One partial per component; shared system in `_tokens`, `_glass`, `_typography`, `_motion` |
+| JS        | Minimal; Webpack entry; SDK event listeners for UI feedback only     |
+| i18n      | ALL user-facing strings in `src/locales/ar.json` and `en.json`       |
+| Images    | Optimized in `src/assets/images/`; lazy-load below fold              |
+| Naming    | `hero-` prefix on all theme-specific classes to avoid Twilight collisions |
+| Classes   | BEM with `hero-` block prefix: `.hero-island`, `.hero-btn`, etc.     |
+| Comments  | Only for non-obvious business logic — code should be self-explanatory |
+| !important| NEVER use except documented glass `@supports` fallback cases           |
+
+
+# =============================================================================
+# 8. QUALITY GATES
+# =============================================================================
+
+Before marking ANY task complete, verify ALL of the following:
+
+- [ ] Preflight docs read (`AGENTS.md`, `docs/`, `docs/reference/twilight.md`)
+- [ ] No invented Salla APIs, SDK methods, or hook names
+- [ ] Glass Island tokens used consistently — no magic numbers
+- [ ] RTL (Arabic) and responsive layouts considered
+- [ ] Merchant settings wired via `twilight.json` — no hardcoded colors/content
+- [ ] Visual output does NOT resemble stock Theme Raed
+- [ ] Official docs consulted for any SDK / hook / twilight.json change
+- [ ] Twilight SDK NOT manually injected or bundled
+- [ ] `prefers-reduced-motion` respected
+- [ ] Accessibility: contrast, focus states, semantic HTML
+
+
+# =============================================================================
+# 9. EXPLICIT "DO NOT" LIST
+# =============================================================================
+
+- Do NOT create or modify `.cursor/rules/` files (user manages separately)
+- Do NOT generate Merchant API, OAuth, webhook, or App Functions code
+- Do NOT bundle or manually inject the Twilight JS SDK
+- Do NOT use `!important` except documented glass fallback cases
+- Do NOT skip the `docs/` preflight read step
+- Do NOT hardcode merchant content (text, images, URLs, colors)
+- Do NOT use raw `fetch` for storefront operations covered by `salla.*` SDK
+- Do NOT copy Raed's default visual design, palette, or component styling
+- Do NOT use magic numbers in component SCSS (tokens only)
+- Do NOT hardcode Arabic or English strings in Twig templates
+- Do NOT break Twilight Web Component behavior when restyling
+
+
+# =============================================================================
+# 10. REFERENCE QUICK LINKS
+# =============================================================================
+
+## Official Salla Documentation
+- Full docs:           https://docs.salla.dev/
+- Twilight getting started: https://docs.salla.dev/422053m0
+- Theme setup:         https://docs.salla.dev/421879m0
+- twilight.json:       https://docs.salla.dev/doc-421921
+- Theme architecture:  https://docs.salla.dev/846176f0
+- Hooks:               https://docs.salla.dev/422552m0
+- Twilight JS SDK:     https://docs.salla.dev/422610m0
+- Web Components:      https://docs.salla.dev/422688m0
+- Salla CLI:           https://docs.salla.dev/422761m0
+- Create theme:        https://docs.salla.dev/doc-422775
+
+## Local Project Documentation
+- `AGENTS.md`
+- `DOCUMENTATION.md`
+- `docs/README.md`
+- `docs/development-standards.md`
+- `docs/reference/twilight.md`
+- `docs/reference/cli.md`
+
+## External Resources
+- Theme Raed repo:     https://github.com/SallaApp/theme-raed
+- Salla Partners:      https://salla.partners/
+- Salla CLI package:   `@salla.sa/cli`

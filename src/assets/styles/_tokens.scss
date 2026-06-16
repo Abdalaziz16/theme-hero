@@ -1,0 +1,65 @@
+// Hero Design System — SASS token defaults
+// All values flow to CSS custom properties via master.twig :root injection
+
+$hero-colors: (
+  'bg': #0a0a0f,
+  'surface': #14141f,
+  'accent': #6c5ce7,
+  'text': #f5f5f7,
+  'text-muted': #8e8e93,
+  'border': rgba(255, 255, 255, 0.08),
+);
+
+$hero-glass: (
+  'bg': rgba(255, 255, 255, 0.06),
+  'border': rgba(255, 255, 255, 0.12),
+  'opacity': 0.06,
+  'saturation': 180%,
+);
+
+$hero-blur: (
+  'sm': 8px,
+  'md': 16px,
+  'lg': 24px,
+  'xl': 40px,
+);
+
+$hero-radius: (
+  'sm': 8px,
+  'md': 12px,
+  'lg': 20px,
+  'xl': 28px,
+  'island': 24px,
+  'pill': 9999px,
+);
+
+$hero-space: (
+  1: 4px,
+  2: 8px,
+  3: 12px,
+  4: 16px,
+  5: 20px,
+  6: 24px,
+  8: 32px,
+  10: 40px,
+  12: 48px,
+  16: 64px,
+);
+
+$hero-duration: (
+  'fast': 150ms,
+  'normal': 250ms,
+  'slow': 400ms,
+);
+
+$hero-ease: (
+  'out': cubic-bezier(0.16, 1, 0.3, 1),
+  'spring': cubic-bezier(0.34, 1.56, 0.64, 1),
+);
+
+$hero-bp: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+);

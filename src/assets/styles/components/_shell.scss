@@ -1,0 +1,57 @@
+// Hero Shell — global web component restyling via CSS variables
+
+salla-login-modal {
+  --primary: var(--hero-color-accent);
+  --text-color: var(--hero-color-text);
+  --background: var(--hero-color-surface);
+  --border-radius: var(--hero-radius-island);
+}
+
+salla-quick-buy,
+salla-quick-order {
+  --primary: var(--hero-color-accent);
+  --border-radius: var(--hero-radius-pill);
+}
+
+salla-search {
+  --primary: var(--hero-color-accent);
+}
+
+salla-add-product-toast {
+  --primary: var(--hero-color-accent);
+  --border-radius: var(--hero-radius-lg);
+}
+
+salla-offer-modal {
+  --primary: var(--hero-color-accent);
+  --border-radius: var(--hero-radius-island);
+}
+
+// App shell layout
+.app-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--hero-color-bg);
+}
+
+#main-content {
+  flex: 1;
+  padding-block: var(--hero-space-6);
+
+  @media (min-width: 768px) {
+    padding-block: var(--hero-space-8);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

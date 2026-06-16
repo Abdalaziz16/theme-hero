@@ -1,0 +1,15 @@
+{% if component.headline %}
+  <h2 class="hero-feature__headline hero-display">{{ component.headline }}</h2>
+{% endif %}
+
+{% if component.subheadline %}
+  <p class="hero-feature__subheadline hero-body">{{ component.subheadline }}</p>
+{% endif %}
+
+{% if component.cta_label and component.cta_url %}
+  <div class="hero-feature__cta">
+    <a href="{{ component.cta_url }}" class="hero-btn hero-btn--primary hero-island--interactive">
+      {{ component.cta_label }}
+    </a>
+  </div>
+{% endif %}

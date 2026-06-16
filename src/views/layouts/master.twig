@@ -1,0 +1,220 @@
+{# ############## Shared Variables in all views ################
+| Variable                                           | Type     | Description                                                                                              |
+|----------------------------------------------------|----------|----------------------------------------------------------------------------------------------------------|
+| store                                              | Store    |                                                                                                          |
+| store.id                                           | int      |                                                                                                          |
+| store.name                                         | string   |                                                                                                          |
+| store.username                                     | string   |                                                                                                          |
+| store.description                                  | string   |                                                                                                          |
+| store.slogan                                       | ?string  | * if feature in twilight.json                                                                            |
+| store.logo                                         | string   |                                                                                                          |
+| store.url                                          | string   |                                                                                                          |
+| store.api                                          | string   | the api url for current store                                                                            |
+| store.icon                                         | string   | *fav icon url                                                                                            |
+| store.contacts                                     | object   | [mobile, phone, email, whatsapp, telegram], ex. store.contacts.email                                     |
+| store.social                                       | object   | [instagram, snapchat, twitter, youtube, facebook, pinterest, maroof, whatsapp], ex. store.social.twitter |
+| store.settings                                     | object   |                                                                                                          |
+| store.settings.auth.email_allowed                  | bool     |                                                                                                          |
+| store.settings.auth.mobile_allowed                 | bool     |                                                                                                          |
+| store.settings.auth.is_email_required              | bool     |                                                                                                          |
+| store.settings.cart.apply_coupon_enabled           | bool     | Does visitor allowed to applay coupon in cart page                                                       |
+| store.settings.product.total_sold_enabled          | bool     |                                                                                                          |
+| store.settings.product.fit_type                    | ?string  | null when equal product card size is off, or ['cover', 'contain']                                        |
+| store.settings.category.testimonial_enabled        | bool     | Show random testimonials in category page                                                                |
+| store.settings.tax.number                          | ?string  |                                                                                                          |
+| store.settings.tax.certificate                     | ?string  | certificate image url                                                                                    |
+| store.settings.tax.taxable_prices_enabled          | bool     | Does tax included in the prices ex product_price 100 & tax is 15, price will be 115                      |
+| store.settings.rating_enabled                      | bool     | Is one of: store_enabled or shipping_enabled or products_enabled                                         |
+| store.settings.arabic_numbers_enabled              | bool     | Does the merchant wants the numbers to be shown as Arabic format                                         |
+| store.settings.is_multilingual                     | bool     |                                                                                                          |
+| store.settings.currencies_enabled                  | bool     |     
+| theme                                              | Theme    |                                                                                                          |
+| theme.id                                           | int      |                                                                                                          |
+| theme.name                                         | string   |                                                                                                          |
+| theme.mode                                         | string   | `live`, `preview`                                                                                        |
+| theme.is_rtl                                       | bool     |                                                                                                          |
+| theme.translations_hash                            | int      | to be used in case merchant updated frontend store translations                                          |
+| theme.color                                        | object   |                                                                                                          |
+| theme.color.primary                                | string   |                                                                                                          |
+| theme.color.text                                   | string   | suitable text color comparing to `theme.primary.color`, #000000, #FFFFFF                                 |
+| theme.color.reverse_primary                        | string   |                                                                                                          |
+| theme.color.reverse_text                           | string   | if `theme.text_color=#000000` means that `theme.reverse_text_color=#FFFFFF`                              |
+| theme.color.is_dark                                | bool     | Does main store color `theme.primary.color` considered as dim color?                                     |
+| theme.color.darker(float alpha, ?string hexColor)  | string   | get darker color from `theme.primary.color` or from passed color, `alpha` range from 0.0-1.0             |
+| theme.color.lighter(float alpha, ?string hexColor) | string   | get lighter color from `theme.primary.color` or from passed color, `alpha` range from 0.0-1.0            |
+| theme.font                                         | ?object  | Salla predefined font, null when the theme doesn't have `fonts` feature                                  |
+| theme.font.name                                    | string   | DINNextLTArabic-Regular, Amazon-Ember, Apple, Dubai, Estedad                                             |
+| theme.font.url                                     | string   | css full url ex: 'https://my_store.test/dist/fonts/default.css'                                          |
+| theme.settings                                     | object   | dynamic object with values of the `settings` in twilight.json ex. `theme.settings.topnav_is_dark`        |
+| theme.settings.set(settingName, value)             | string   | set global var, then get it {{theme.settings.get('my_var','fallback') }}                                 |
+| theme.settings.get(settingName, default=null)      | mixed    | get theme setting ex `theme.settings.get('my_var', 'fallback')`                                          |
+#}
+<!DOCTYPE html>
+<html lang="{{ language.code }}" dir="{{ theme.is_rtl ? 'rtl' : 'ltr' }}">
+<!-- بسم الله الرحمن الرحيم -->
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{ theme.settings.set('placeholder', 'images/placeholder.png') }}
+
+    <script defer data-cfasync="false" crossorigin="anonymous" src="{{ 'product-card.js'|asset }}"></script>
+    <script defer src="{{ 'main-menu.js'|asset }}"></script>
+    {% if theme.settings.get('enable_add_product_toast', true) %}
+        <script defer src="{{ 'add-product-toast.js'|asset }}"></script>
+    {% endif %}
+
+    {% block head_scripts %}{% endblock %}
+
+
+    <script data-cfasync="false">
+        window.header_is_sticky = "{{theme.settings.get('header_is_sticky', 'Default Value')}}"
+        window.imageZoom = "{{theme.settings.get('imageZoom')}}"
+        window.can_access_wallet = {{ user.can_access_wallet | json_encode }}
+        window.enable_more_menu = "{{ theme.settings.get('enable_more_menu', true) }}"
+        window.enable_add_product_toast = "{{ theme.settings.get('enable_add_product_toast', true) }}"
+        window.notify_when_available_in_card = "{{ theme.settings.get('notify_when_available_in_card', true) }}"
+    </script>
+    
+    {% hook 'head:start' %}
+    {% hook head %}
+    {% block styles %}{% endblock %}
+    <link rel="stylesheet" href="{{ 'app.css' | asset }}">
+    <link rel="stylesheet" href="{{ theme.font.path|cdn }}"/>
+    <link rel="stylesheet" href="{{ 'fonts/sallaicons.css'|cdn }}"/>
+    
+    <style>
+        {% set glass_intensity = theme.settings.get('glass_intensity', 'medium') %}
+        {% set radius_preset = theme.settings.get('radius_preset', 'rounded') %}
+        {% set hero_blur_sm = glass_intensity == 'subtle' ? '8px' : (glass_intensity == 'bold' ? '12px' : '8px') %}
+        {% set hero_blur_md = glass_intensity == 'subtle' ? '8px' : (glass_intensity == 'bold' ? '24px' : '16px') %}
+        {% set hero_blur_lg = glass_intensity == 'subtle' ? '16px' : (glass_intensity == 'bold' ? '40px' : '24px') %}
+        {% set hero_blur_xl = glass_intensity == 'subtle' ? '24px' : (glass_intensity == 'bold' ? '48px' : '40px') %}
+        {% set hero_glass_opacity = glass_intensity == 'subtle' ? '0.04' : (glass_intensity == 'bold' ? '0.10' : '0.06') %}
+        {% set hero_glass_bg = 'rgba(255, 255, 255, ' ~ hero_glass_opacity ~ ')' %}
+        {% set hero_radius_island = radius_preset == 'soft' ? '16px' : (radius_preset == 'pill' ? '32px' : '24px') %}
+        :root {
+            /* --- Colors --- */
+            --hero-color-bg: {{ theme.settings.get('color_primary_background', '#0a0a0f') }};
+            --hero-color-surface: {{ theme.settings.get('color_secondary_background', '#14141f') }};
+            --hero-color-accent: {{ theme.color.primary | default('#6c5ce7') }};
+            --hero-color-text: {{ theme.color.text | default('#f5f5f7') }};
+            --hero-color-text-muted: {{ theme.settings.get('color_text_muted', '#8e8e93') }};
+            --hero-color-border: {{ theme.settings.get('color_border', 'rgba(255,255,255,0.08)') }};
+            --hero-glass-bg: {{ hero_glass_bg }};
+            --hero-glass-border: rgba(255, 255, 255, 0.12);
+
+            /* --- Glass physics --- */
+            --hero-blur-sm: {{ hero_blur_sm }};
+            --hero-blur-md: {{ hero_blur_md }};
+            --hero-blur-lg: {{ hero_blur_lg }};
+            --hero-blur-xl: {{ hero_blur_xl }};
+            --hero-glass-opacity: {{ hero_glass_opacity }};
+            --hero-saturation: 180%;
+
+            /* --- Elevation --- */
+            --hero-shadow-island:
+                0 4px 24px rgba(0, 0, 0, 0.12),
+                0 1px 2px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            --hero-shadow-float:
+                0 12px 48px rgba(0, 0, 0, 0.18),
+                0 4px 12px rgba(0, 0, 0, 0.10);
+            --hero-shadow-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+            /* --- Radii --- */
+            --hero-radius-sm: 8px;
+            --hero-radius-md: 12px;
+            --hero-radius-lg: 20px;
+            --hero-radius-xl: 28px;
+            --hero-radius-island: {{ hero_radius_island }};
+            --hero-radius-pill: 9999px;
+
+            /* --- Spacing --- */
+            --hero-space-1: 4px;
+            --hero-space-2: 8px;
+            --hero-space-3: 12px;
+            --hero-space-4: 16px;
+            --hero-space-5: 20px;
+            --hero-space-6: 24px;
+            --hero-space-8: 32px;
+            --hero-space-10: 40px;
+            --hero-space-12: 48px;
+            --hero-space-16: 64px;
+
+            /* --- Typography --- */
+            --hero-font-display: '{{ theme.font.name | default('SF Pro Display') }}', system-ui, sans-serif;
+            --hero-font-body: '{{ theme.font.name | default('SF Pro Text') }}', system-ui, sans-serif;
+            --hero-text-display: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+            --hero-text-h1: clamp(2rem, 3vw + 1rem, 3rem);
+            --hero-text-h2: clamp(1.5rem, 2vw + 0.5rem, 2.25rem);
+            --hero-text-h3: clamp(1.25rem, 1.5vw + 0.5rem, 1.75rem);
+            --hero-text-body: 1rem;
+            --hero-text-caption: 0.8125rem;
+            --hero-text-label: 0.75rem;
+            --hero-leading-tight: 1.15;
+            --hero-leading-normal: 1.5;
+            --hero-tracking-tight: -0.02em;
+            --hero-tracking-wide: 0.04em;
+
+            /* --- Motion --- */
+            --hero-duration-fast: 150ms;
+            --hero-duration-normal: 250ms;
+            --hero-duration-slow: 400ms;
+            --hero-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --hero-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            /* --- Layout --- */
+            --hero-container-max: 1280px;
+            --hero-island-padding: var(--hero-space-6);
+            --hero-section-gap: var(--hero-space-16);
+            --hero-bp-sm: 640px;
+            --hero-bp-md: 768px;
+            --hero-bp-lg: 1024px;
+            --hero-bp-xl: 1280px;
+
+            /* Legacy Raed compat (transitional) */
+            --font-main: '{{ theme.font.name }}';
+            --color-primary: {{ theme.color.primary }};
+            --color-primary-dark: {{ theme.color.darker(0.15) }};
+            --color-primary-light: {{ theme.color.lighter(0.15) }};
+            --color-primary-reverse: {{ theme.color.reverse_text }};
+        }
+    </style>
+    {# tracking services, custom css feature. #}
+    {% hook 'head:end' %}
+</head>
+<body id="app" class="theme-hero overflow-x-hidden {% hook 'body:classes' %}
+  {{ theme.settings.get('footer_is_dark') ? ' footer-is-dark' : ' footer-is-light' }}
+  {{ theme.settings.get('topnav_is_dark') ? ' topnav-is-dark' : '' }}
+  {{ theme.settings.get('sticky_add_to_cart') ? ' is-sticky-product-bar' : '' }}
+  ">
+<noscript>
+    To get full functionality of this site you need to enable JavaScript. Here is how
+    <a href="https://www.enable-javascript.com/" rel="noreferrer"
+       target="_blank">To enable JavaScript on webpage</a>.
+</noscript>
+<div class="app-inner">
+    {% hook 'body:start' %}
+    {% component 'header.header' %}
+    <main id="main-content" role="main" class="hero-main{% if page.slug == 'product.single' or page.slug starts with 'product.index' %} hero-main--product{% endif %}">
+    {% block content %}{% endblock %}
+    </main>
+    {% component 'footer.footer' %}
+</div>
+{% hook 'body:end' %}
+{% if theme.settings.get('enable_add_product_toast', true) %}
+    <salla-add-product-toast></salla-add-product-toast>
+{% endif %}
+<script defer crossorigin="anonymous" src="{{ 'app.js' | asset }}"></script>
+
+{# Twilight Components #}
+<salla-offer-modal></salla-offer-modal>
+<salla-search></salla-search>
+<salla-login-modal></salla-login-modal>
+{% if store.scope %}
+    <salla-scopes selection="{{ store.scope.display_as == 'popup' ? 'mandatory' : 'optional' }}"></salla-scopes>
+{% endif %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

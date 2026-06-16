@@ -1,0 +1,48 @@
+// Hero Motion System
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-space-4));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-animate-fade-in {
+  animation: hero-fade-in var(--hero-duration-slow) var(--hero-ease-out) both;
+}
+
+.hero-animate-scale-in {
+  animation: hero-scale-in var(--hero-duration-slow) var(--hero-ease-out) both;
+}
+
+.hero-transition {
+  transition: all var(--hero-duration-normal) var(--hero-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-animate-fade-in,
+  .hero-animate-scale-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-transition {
+    transition: none;
+  }
+}

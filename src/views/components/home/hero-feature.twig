@@ -1,0 +1,87 @@
+{#
+| Variable                    | Type    | Description                              |
+|-----------------------------|---------|------------------------------------------|
+| component                   | object  | Merchant-configured component fields     |
+| component.headline          | string  | Primary headline                         |
+| component.subheadline       | ?string | Supporting description                   |
+| component.cta_label         | ?string | CTA button label                         |
+| component.cta_url           | ?string | CTA destination URL                      |
+| component.media             | ?string | Hero background / featured image URL     |
+| component.overlay_opacity   | ?int    | Glass overlay opacity 0–100              |
+| component.accent_override   | ?string | Optional accent color override           |
+| component.layout_variant    | string  | centered | split | full-bleed               |
+| position                    | int     | Sorting number starting from zero        |
+#}
+{% set layout = component.layout_variant|default('centered') %}
+{% set overlay = component.overlay_opacity is not null ? component.overlay_opacity : 40 %}
+{% set accent_style = component.accent_override ? '--hero-color-accent: ' ~ component.accent_override ~ ';' : '' %}
+
+<section class="hero-feature hero-feature--{{ layout }}"
+         style="{{ accent_style }} --hero-feature-overlay: {{ overlay / 100 }};"
+         aria-label="{{ component.headline|default('Hero') }}">
+
+  {% if layout == 'full-bleed' %}
+    <div class="hero-feature__bleed">
+      {% if component.media %}
+        <img class="hero-feature__media"
+             src="{{ component.media }}"
+             alt=""
+             loading="eager"
+             fetchpriority="high"
+             width="1920"
+             height="1080">
+      {% endif %}
+      <div class="hero-feature__overlay" aria-hidden="true"></div>
+      <div class="hero-feature__island hero-island hero-island--elevated hero-animate-fade-in">
+        <div class="hero-island__glow" aria-hidden="true"></div>
+        <div class="hero-island__content hero-feature__content">
+          {% include 'components.home.hero-feature-content' %}
+        </div>
+      </div>
+    </div>
+
+  {% elseif layout == 'split' %}
+    <div class="hero-container">
+      <div class="hero-feature__split hero-island hero-island--elevated hero-animate-scale-in">
+        <div class="hero-island__glow" aria-hidden="true"></div>
+        <div class="hero-feature__split-grid">
+          <div class="hero-island__content hero-feature__content">
+            {% include 'components.home.hero-feature-content' %}
+          </div>
+          {% if component.media %}
+            <div class="hero-feature__media-wrap">
+              <img class="hero-feature__media hero-feature__media--rounded"
+                   src="{{ component.media }}"
+                   alt=""
+                   loading="eager"
+                   fetchpriority="high"
+                   width="800"
+                   height="600">
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  {% else %}
+    {# centered (default) #}
+    <div class="hero-container">
+      <div class="hero-feature__centered hero-island hero-island--elevated hero-animate-scale-in">
+        {% if component.media %}
+          <img class="hero-feature__media hero-feature__media--bg"
+               src="{{ component.media }}"
+               alt=""
+               loading="eager"
+               fetchpriority="high"
+               width="1280"
+               height="720">
+          <div class="hero-feature__overlay" aria-hidden="true"></div>
+        {% endif %}
+        <div class="hero-island__glow" aria-hidden="true"></div>
+        <div class="hero-island__content hero-feature__content hero-feature__content--centered">
+          {% include 'components.home.hero-feature-content' %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</section>
